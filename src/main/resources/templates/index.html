@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio · Seguridad UDES</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <span class="lock-icon">🔐</span>
+        <h1 style="text-align:center;">Sistema de Seguridad UDES</h1>
+        <h2 style="text-align:center;">Programación Web · Unidad 9</h2>
+
+        <div class="card">
+            <h3>Bienvenido</h3>
+            <p>
+                Aplicación de demostración con <strong>Spring Security 6</strong>,
+                hash <strong>BCrypt</strong> y autorización por roles.
+                Inicie sesión o cree una cuenta para continuar.
+            </p>
+        </div>
+
+        <a th:href="@{/login}" class="btn" style="display:block; text-align:center; text-decoration:none;">
+            Iniciar sesión
+        </a>
+        <a th:href="@{/registro}" class="btn btn-secondary" style="display:block; text-align:center; text-decoration:none;">
+            Crear cuenta
+        </a>
+
+        <p class="link">
+            <small>Gustavo Adolfo Ordoñez Aguilar · UDES 2026</small>
+        </p>
+    </div>
+</body>
+</html>

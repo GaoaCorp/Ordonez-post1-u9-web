@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro · Seguridad UDES</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <span class="lock-icon">📝</span>
+        <h1 style="text-align:center;">Crear Cuenta</h1>
+        <h2 style="text-align:center;">Complete sus datos para registrarse</h2>
+
+        <form th:action="@{/registro}" th:object="${usuario}" method="post" novalidate>
+
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" th:field="*{nombre}"
+                   placeholder="Ej: María Pérez" required>
+            <span class="field-error"
+                  th:if="${#fields.hasErrors('nombre')}"
+                  th:errors="*{nombre}">Error nombre</span>
+
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" th:field="*{email}"
+                   placeholder="usuario@universidad.edu" required>
+            <span class="field-error"
+                  th:if="${#fields.hasErrors('email')}"
+                  th:errors="*{email}">Error email</span>
+
+            <label for="contrasenia">Contraseña</label>
+            <input type="password" id="contrasenia" th:field="*{contrasenia}"
+                   placeholder="Mínimo 6 caracteres" required minlength="6">
+            <span class="field-error"
+                  th:if="${#fields.hasErrors('contrasenia')}"
+                  th:errors="*{contrasenia}">Error contraseña</span>
+
+            <button type="submit" class="btn">Registrarse</button>
+        </form>
+
+        <p class="link">
+            ¿Ya tiene cuenta? <a th:href="@{/login}">Inicie sesión</a>
+        </p>
+    </div>
+</body>
+</html>

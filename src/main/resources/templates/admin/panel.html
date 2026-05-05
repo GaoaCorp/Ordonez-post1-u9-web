@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel ADMIN · Seguridad UDES</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container wide">
+
+        <div class="user-bar">
+            <span>
+                👤 <strong sec:authentication="name">admin</strong> ·
+                <span class="badge badge-admin">ADMIN</span>
+            </span>
+            <span>
+                <a th:href="@{/dashboard}" class="btn btn-secondary btn-inline"
+                   style="text-decoration:none;">← Dashboard</a>
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-inline">Cerrar Sesión</button>
+                </form>
+            </span>
+        </div>
+
+        <h1>🛡️ Panel de Administración</h1>
+        <h2>Lista de todos los usuarios registrados</h2>
+
+        <div class="alert alert-info">
+            Esta vista es accesible <strong>únicamente</strong> para usuarios con rol
+            <span class="badge badge-admin">ADMIN</span>. Si un usuario con rol
+            <span class="badge badge-user">USER</span> intenta acceder, Spring Security
+            responde con <strong>HTTP 403 Forbidden</strong>.
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td th:text="${u.id}">1</td>
+                    <td th:text="${u.nombre}">Nombre</td>
+                    <td th:text="${u.email}">correo@udes.edu</td>
+                    <td>
+                        <span th:if="${u.rol == 'ROLE_ADMIN'}"
+                              class="badge badge-admin">ADMIN</span>
+                        <span th:if="${u.rol == 'ROLE_USER'}"
+                              class="badge badge-user">USER</span>
+                    </td>
+                    <td>
+                        <span th:if="${u.activo}"  class="badge badge-on">Activo</span>
+                        <span th:unless="${u.activo}" class="badge badge-off">Inactivo</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(usuarios)}">
+                    <td colspan="5" style="text-align:center; color:#64748b;">
+                        No hay usuarios registrados.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top:18px; color:#64748b; font-size:13px;">
+            Total de usuarios: <strong th:text="${#lists.size(usuarios)}">0</strong>
+        </p>
+    </div>
+</body>
+</html>

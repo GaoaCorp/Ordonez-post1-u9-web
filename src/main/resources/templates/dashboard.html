@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard · Seguridad UDES</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container wide">
+
+        <!-- Barra superior con info del usuario y logout -->
+        <div class="user-bar">
+            <span>
+                👤 <strong sec:authentication="name">usuario</strong> ·
+                <span sec:authorize="hasRole('ADMIN')" class="badge badge-admin">ADMIN</span>
+                <span sec:authorize="hasRole('USER')"  class="badge badge-user">USER</span>
+            </span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-danger">Cerrar Sesión</button>
+            </form>
+        </div>
+
+        <h1>📊 Dashboard</h1>
+        <h2>Bienvenido al sistema, <span sec:authentication="name">usuario</span></h2>
+
+        <!-- Tarjeta visible SOLO para ADMIN -->
+        <div sec:authorize="hasRole('ADMIN')" class="card admin-card">
+            <h3>🛡️ Panel de Administración</h3>
+            <p>
+                Tiene privilegios de administrador. Puede acceder a la lista
+                completa de usuarios registrados en el sistema.
+            </p>
+            <a th:href="@{/admin}">→ Ir al Panel de Administración</a>
+        </div>
+
+        <!-- Tarjeta visible SOLO para USER -->
+        <div sec:authorize="hasRole('USER')" class="card user-card">
+            <h3>👤 Acceso de Usuario Estándar</h3>
+            <p>
+                Tiene acceso de usuario regular. Las funciones del panel de
+                administración están restringidas para su rol. Si intenta
+                acceder a <code>/admin</code>, recibirá un error 403 Forbidden.
+            </p>
+        </div>
+
+        <!-- Detalles de la sesion (utilidad didactica) -->
+        <div class="card">
+            <h3>🔍 Detalles de la sesión</h3>
+            <p><strong>Usuario:</strong> <span sec:authentication="name">-</span></p>
+            <p><strong>Autoridades:</strong>
+               <span sec:authentication="principal.authorities">-</span></p>
+            <p><strong>Autenticado:</strong>
+               <span sec:authentication="authenticated">true</span></p>
+        </div>
+    </div>
+</body>
+</html>

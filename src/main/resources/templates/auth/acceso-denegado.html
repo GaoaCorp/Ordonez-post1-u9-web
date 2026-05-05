@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso Denegado</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <span class="lock-icon">🚫</span>
+        <h1 style="text-align:center; color:#b91c1c;">Error 403 · Acceso Denegado</h1>
+        <h2 style="text-align:center;">No tiene permisos para acceder a este recurso</h2>
+
+        <div class="alert alert-error">
+            Su rol actual no permite ingresar a la sección solicitada.
+            Solo los usuarios con rol <strong>ADMIN</strong> pueden acceder
+            al panel de administración.
+        </div>
+
+        <div sec:authorize="isAuthenticated()" class="card user-card">
+            Usted está autenticado como
+            <strong sec:authentication="name">usuario</strong>
+            con rol(es)
+            <strong sec:authentication="principal.authorities">ROLE_USER</strong>.
+        </div>
+
+        <a th:href="@{/dashboard}" class="btn"
+           style="display:block; text-align:center; text-decoration:none;">
+            Volver al Dashboard
+        </a>
+
+        <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+            <button type="submit" class="btn btn-secondary">Cerrar Sesión</button>
+        </form>
+    </div>
+</body>
+</html>
